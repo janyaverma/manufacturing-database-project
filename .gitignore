@@ -1,0 +1,26 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Credentials and environment variables
+.env
+.env.*
+!.env.example
+
+# Database backup and physical database files
+*.bak
+*.mdf
+*.ldf
+
+# Temporary files
+~$*
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
