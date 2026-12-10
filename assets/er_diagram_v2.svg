@@ -1,0 +1,395 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1440" viewBox="0 0 1540 1440" role="img" aria-labelledby="title desc">
+<title id="title">Manufacturing database — physical ER diagram v2</title><desc id="desc">Ten operational tables and ten foreign keys, including two additions confirmed by the project author. Columns, SQL Server types, nullability, primary keys, unique constraints, checks, and relationship multiplicities are displayed. Based on project scripts, CSV exports and author-confirmed additions; live catalog not verified.</desc>
+<rect x="0" y="0" width="1540" height="1440" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1"/>
+<text x="48" y="48" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#172b40" text-anchor="start">Manufacturing database | ER diagram v2</text>
+<text x="49" y="78" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" fill="#52657a" text-anchor="start">SQL Server  •  data_manage_auto_project  •  dbo  •  final operational schema including confirmed FK additions</text>
+<path d="M 49 110 H 90" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="101" y="115" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#26374a" text-anchor="start">Declared foreign key</text>
+<text x="320" y="115" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#26374a" text-anchor="start">1 = exactly one   •   0..1 = optional one   •   0..* = zero or more</text>
+<text x="1490" y="115" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#52657a" text-anchor="end">10 tables  /  10 declared FKs</text>
+<path d="M 438 204 H 550" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="450" y="195" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">1</text>
+<text x="538" y="195" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="end">0..*</text>
+<path d="M 438 399 H 550" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="450" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">0..1</text>
+<text x="538" y="390" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="end">0..*</text>
+<path d="M 980 215 H 1092" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="992" y="206" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">1</text>
+<text x="1080" y="206" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="end">0..*</text>
+<path d="M 1292 390 V 458" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1303" y="406" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">0..*</text>
+<text x="1303" y="450" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">1</text>
+<path d="M 820 599 V 632 H 1390 V 760" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="831" y="618" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">1</text>
+<text x="1401" y="751" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">0..*</text>
+<path d="M 230 760 V 682 H 1170 V 760" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="241" y="751" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">0..1</text>
+<text x="1181" y="751" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">0..*</text>
+<path d="M 438 836 H 550" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="450" y="827" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">1</text>
+<text x="538" y="827" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="end">0..*</text>
+<path d="M 980 855 H 1092" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="992" y="846" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">0..1</text>
+<text x="1080" y="846" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="end">0..*</text>
+<path d="M 230 946 V 1015" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="241" y="966" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">1</text>
+<text x="241" y="1007" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">0..*</text>
+<path d="M 765 1095 V 1155" fill="none" stroke="#526d87" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="776" y="1114" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">0..*</text>
+<text x="776" y="1147" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#526d87" text-anchor="start">1</text>
+<rect x="48" y="155" width="390" height="128" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1.2"/>
+<rect x="48" y="155" width="390" height="40" rx="9" fill="#285a75" stroke="none" stroke-width="1"/>
+<rect x="48" y="183" width="390" height="12" rx="0" fill="#285a75" stroke="none" stroke-width="1"/>
+<text x="62" y="181" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="start">Customers</text>
+<rect x="49" y="195" width="388" height="27" rx="0" fill="#e9eff5" stroke="none" stroke-width="1"/>
+<text x="61" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">COLUMN</text>
+<text x="263" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">DATA TYPE</text>
+<text x="383" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="middle">NULL</text>
+<text x="428" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="end">KEY</text>
+<text x="61" y="240" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">CustomerID</text>
+<text x="263" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="383" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="428" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">PK</text>
+<rect x="49" y="249" width="388" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="61" y="267" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">CustomerName</text>
+<text x="263" y="267" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">VARCHAR(100)</text>
+<text x="383" y="267" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="428" y="267" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="48" y="340" width="390" height="211" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1.2"/>
+<rect x="48" y="340" width="390" height="40" rx="9" fill="#285a75" stroke="none" stroke-width="1"/>
+<rect x="48" y="368" width="390" height="12" rx="0" fill="#285a75" stroke="none" stroke-width="1"/>
+<text x="62" y="366" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="start">Machines</text>
+<rect x="49" y="380" width="388" height="27" rx="0" fill="#e9eff5" stroke="none" stroke-width="1"/>
+<text x="61" y="398" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">COLUMN</text>
+<text x="263" y="398" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">DATA TYPE</text>
+<text x="383" y="398" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="middle">NULL</text>
+<text x="428" y="398" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="end">KEY</text>
+<text x="61" y="425" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">MachineID</text>
+<text x="263" y="425" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="383" y="425" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="428" y="425" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">PK</text>
+<rect x="49" y="434" width="388" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="61" y="452" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">MachineName</text>
+<text x="263" y="452" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(50)</text>
+<text x="383" y="452" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="428" y="452" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="61" y="479" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">MachineType</text>
+<text x="263" y="479" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(50)</text>
+<text x="383" y="479" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes</text>
+<text x="428" y="479" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="49" y="488" width="388" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="61" y="506" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">PlantID</text>
+<text x="263" y="506" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(10)</text>
+<text x="383" y="506" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="428" y="506" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="61" y="533" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">LastMaintenanceDate</text>
+<text x="263" y="533" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DATE</text>
+<text x="383" y="533" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes</text>
+<text x="428" y="533" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="550" y="155" width="430" height="444" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1.2"/>
+<rect x="550" y="155" width="430" height="40" rx="9" fill="#24445f" stroke="none" stroke-width="1"/>
+<rect x="550" y="183" width="430" height="12" rx="0" fill="#24445f" stroke="none" stroke-width="1"/>
+<text x="564" y="181" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="start">ProductionOrders</text>
+<rect x="551" y="195" width="428" height="27" rx="0" fill="#e9eff5" stroke="none" stroke-width="1"/>
+<text x="563" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">COLUMN</text>
+<text x="805" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">DATA TYPE</text>
+<text x="925" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="middle">NULL</text>
+<text x="970" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="end">KEY</text>
+<text x="563" y="240" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">ProductionID</text>
+<text x="805" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="925" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">PK</text>
+<rect x="551" y="249" width="428" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="563" y="267" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">ProductionCode</text>
+<text x="805" y="267" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(20)</text>
+<text x="925" y="267" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="267" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="563" y="294" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">ComponentToProduce</text>
+<text x="805" y="294" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(255)</text>
+<text x="925" y="294" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="294" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="551" y="303" width="428" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="563" y="321" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">QuantityToProduce</text>
+<text x="805" y="321" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="925" y="321" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="321" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="563" y="348" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">OrderDate</text>
+<text x="805" y="348" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DATETIME</text>
+<text x="925" y="348" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="348" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="551" y="357" width="428" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="563" y="375" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">ScheduledStartDate</text>
+<text x="805" y="375" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DATETIME</text>
+<text x="925" y="375" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="375" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="563" y="402" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">ScheduledEndDate</text>
+<text x="805" y="402" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DATETIME</text>
+<text x="925" y="402" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="402" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="551" y="411" width="428" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="563" y="429" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">Status</text>
+<text x="805" y="429" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(50)</text>
+<text x="925" y="429" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="429" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="563" y="456" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">CustomerID</text>
+<text x="805" y="456" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="925" y="456" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="456" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">FK</text>
+<rect x="551" y="465" width="428" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="563" y="483" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">AssignedMachineID</text>
+<text x="805" y="483" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="925" y="483" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes</text>
+<text x="970" y="483" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">FK</text>
+<text x="563" y="510" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">PlantID</text>
+<text x="805" y="510" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">VARCHAR(10)</text>
+<text x="925" y="510" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="970" y="510" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<path d="M 562 522 H 968" fill="none" stroke="#d1dbe4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="563" y="540" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#465c71" text-anchor="start">CHECK: ScheduledStartDate ≥ OrderDate;</text>
+<text x="563" y="559" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#465c71" text-anchor="start">ScheduledEndDate ≥ ScheduledStartDate.</text>
+<text x="563" y="578" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#465c71" text-anchor="start">CHECK: Status in 9 allowed values.</text>
+<rect x="1092" y="155" width="400" height="235" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1.2"/>
+<rect x="1092" y="155" width="400" height="40" rx="9" fill="#24445f" stroke="none" stroke-width="1"/>
+<rect x="1092" y="183" width="400" height="12" rx="0" fill="#24445f" stroke="none" stroke-width="1"/>
+<text x="1106" y="181" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="start">QualityChecks</text>
+<rect x="1093" y="195" width="398" height="27" rx="0" fill="#e9eff5" stroke="none" stroke-width="1"/>
+<text x="1105" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">COLUMN</text>
+<text x="1317" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">DATA TYPE</text>
+<text x="1437" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="middle">NULL</text>
+<text x="1482" y="213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="end">KEY</text>
+<text x="1105" y="240" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">QualityCheckID</text>
+<text x="1317" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="1437" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="1482" y="240" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">PK</text>
+<rect x="1093" y="249" width="398" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="1105" y="267" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">QualityCheckCode</text>
+<text x="1317" y="267" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(100)</text>
+<text x="1437" y="267" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="1482" y="267" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="1105" y="294" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">CheckTimeStamp</text>
+<text x="1317" y="294" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DATETIME</text>
+<text x="1437" y="294" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes</text>
+<text x="1482" y="294" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="1093" y="303" width="398" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="1105" y="321" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">InspectorID</text>
+<text x="1317" y="321" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="1437" y="321" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="1482" y="321" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">FK</text>
+<text x="1105" y="348" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">ProductionOrderID</text>
+<text x="1317" y="348" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="1437" y="348" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="1482" y="348" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">FK</text>
+<rect x="1093" y="357" width="398" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="1105" y="375" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">Result</text>
+<text x="1317" y="375" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(10)</text>
+<text x="1437" y="375" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="1482" y="375" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="1105" y="430" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#465c71" text-anchor="start">CHECK: Result IN (Passed, Failed)</text>
+<rect x="1092" y="458" width="400" height="155" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1.2"/>
+<rect x="1092" y="458" width="400" height="40" rx="9" fill="#285a75" stroke="none" stroke-width="1"/>
+<rect x="1092" y="486" width="400" height="12" rx="0" fill="#285a75" stroke="none" stroke-width="1"/>
+<text x="1106" y="484" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="start">Employees</text>
+<rect x="1093" y="498" width="398" height="27" rx="0" fill="#e9eff5" stroke="none" stroke-width="1"/>
+<text x="1105" y="516" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">COLUMN</text>
+<text x="1317" y="516" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">DATA TYPE</text>
+<text x="1437" y="516" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="middle">NULL</text>
+<text x="1482" y="516" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="end">KEY</text>
+<text x="1105" y="543" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">EmployeeID</text>
+<text x="1317" y="543" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="1437" y="543" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="1482" y="543" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">PK</text>
+<rect x="1093" y="552" width="398" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="1105" y="570" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">FullName</text>
+<text x="1317" y="570" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(100)</text>
+<text x="1437" y="570" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="1482" y="570" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="1105" y="597" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">Role</text>
+<text x="1317" y="597" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(50)</text>
+<text x="1437" y="597" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="1482" y="597" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="48" y="760" width="390" height="186" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1.2"/>
+<rect x="48" y="760" width="390" height="40" rx="9" fill="#285a75" stroke="none" stroke-width="1"/>
+<rect x="48" y="788" width="390" height="12" rx="0" fill="#285a75" stroke="none" stroke-width="1"/>
+<text x="62" y="786" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="start">RawMaterials</text>
+<rect x="49" y="800" width="388" height="27" rx="0" fill="#e9eff5" stroke="none" stroke-width="1"/>
+<text x="61" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">COLUMN</text>
+<text x="263" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">DATA TYPE</text>
+<text x="383" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="middle">NULL</text>
+<text x="428" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="end">KEY</text>
+<text x="61" y="845" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">RawMaterialID</text>
+<text x="263" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="383" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="428" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">PK</text>
+<rect x="49" y="854" width="388" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="61" y="872" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">MaterialName</text>
+<text x="263" y="872" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(50)</text>
+<text x="383" y="872" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="428" y="872" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">UQ¹</text>
+<text x="61" y="899" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">MaterialGrade</text>
+<text x="263" y="899" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(50)</text>
+<text x="383" y="899" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes</text>
+<text x="428" y="899" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">UQ¹</text>
+<path d="M 60 911 H 426" fill="none" stroke="#d1dbe4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="61" y="929" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#465c71" text-anchor="start">¹ Composite UNIQUE (MaterialName, MaterialGrade).</text>
+<rect x="550" y="760" width="430" height="335" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1.2"/>
+<rect x="550" y="760" width="430" height="40" rx="9" fill="#24445f" stroke="none" stroke-width="1"/>
+<rect x="550" y="788" width="430" height="12" rx="0" fill="#24445f" stroke="none" stroke-width="1"/>
+<text x="564" y="786" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="start">MaterialInventory</text>
+<rect x="551" y="800" width="428" height="27" rx="0" fill="#e9eff5" stroke="none" stroke-width="1"/>
+<text x="563" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">COLUMN</text>
+<text x="805" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">DATA TYPE</text>
+<text x="925" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="middle">NULL</text>
+<text x="970" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="end">KEY</text>
+<text x="563" y="845" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">BatchID</text>
+<text x="805" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="925" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">PK</text>
+<rect x="551" y="854" width="428" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="563" y="872" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">BatchCode</text>
+<text x="805" y="872" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(50)</text>
+<text x="925" y="872" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="970" y="872" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="563" y="899" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">MaterialID</text>
+<text x="805" y="899" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="925" y="899" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="899" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">FK</text>
+<rect x="551" y="908" width="428" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="563" y="926" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">SupplierID</text>
+<text x="805" y="926" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="925" y="926" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="926" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">FK</text>
+<text x="563" y="953" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">ReceivedDate</text>
+<text x="805" y="953" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DATE</text>
+<text x="925" y="953" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="953" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="551" y="962" width="428" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="563" y="980" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">InitialQuantity</text>
+<text x="805" y="980" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DECIMAL(10,2)</text>
+<text x="925" y="980" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="980" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="563" y="1007" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">RemainingQuantity</text>
+<text x="805" y="1007" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DECIMAL(10,2)</text>
+<text x="925" y="1007" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes</text>
+<text x="970" y="1007" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="551" y="1016" width="428" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="563" y="1034" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">Unit</text>
+<text x="805" y="1034" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(10)</text>
+<text x="925" y="1034" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="1034" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<path d="M 562 1046 H 968" fill="none" stroke="#d1dbe4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="563" y="1064" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#465c71" text-anchor="start">CHECK: RemainingQuantity ≥ 0;</text>
+<text x="563" y="1083" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#465c71" text-anchor="start">Unit IN (kg, m, pcs, ft, sq_ft, lb).</text>
+<rect x="1092" y="760" width="400" height="280" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1.2"/>
+<rect x="1092" y="760" width="400" height="40" rx="9" fill="#24445f" stroke="none" stroke-width="1"/>
+<rect x="1092" y="788" width="400" height="12" rx="0" fill="#24445f" stroke="none" stroke-width="1"/>
+<text x="1106" y="786" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="start">ProductionMaterialUsage</text>
+<rect x="1093" y="800" width="398" height="27" rx="0" fill="#e9eff5" stroke="none" stroke-width="1"/>
+<text x="1105" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">COLUMN</text>
+<text x="1317" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">DATA TYPE</text>
+<text x="1437" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="middle">NULL</text>
+<text x="1482" y="818" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="end">KEY</text>
+<text x="1105" y="845" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">UsageID</text>
+<text x="1317" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="1437" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="1482" y="845" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">PK</text>
+<rect x="1093" y="854" width="398" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="1105" y="872" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">ProductionOrderID</text>
+<text x="1317" y="872" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="1437" y="872" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="1482" y="872" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">FK</text>
+<text x="1105" y="899" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">BatchCode</text>
+<text x="1317" y="899" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(10)</text>
+<text x="1437" y="899" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="1482" y="899" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="1093" y="908" width="398" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="1105" y="926" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">QuantityUsed</text>
+<text x="1317" y="926" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DECIMAL(10,2)</text>
+<text x="1437" y="926" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes</text>
+<text x="1482" y="926" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="1105" y="953" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">MaterialID</text>
+<text x="1317" y="953" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="1437" y="953" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="1482" y="953" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">FK</text>
+<rect x="1093" y="962" width="398" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="1105" y="980" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">BatchID</text>
+<text x="1317" y="980" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="1437" y="980" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="1482" y="980" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">FK</text>
+<path d="M 1104 992 H 1480" fill="none" stroke="#d1dbe4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1105" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#465c71" text-anchor="start">BatchID references MaterialInventory.BatchID.</text>
+<text x="1105" y="1029" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#465c71" text-anchor="start">Batch-material agreement is not enforced.</text>
+<rect x="48" y="1015" width="390" height="290" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1.2"/>
+<rect x="48" y="1015" width="390" height="40" rx="9" fill="#8a552e" stroke="none" stroke-width="1"/>
+<rect x="48" y="1043" width="390" height="12" rx="0" fill="#8a552e" stroke="none" stroke-width="1"/>
+<text x="62" y="1041" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="start">MaterialLowStockLog</text>
+<rect x="49" y="1055" width="388" height="27" rx="0" fill="#e9eff5" stroke="none" stroke-width="1"/>
+<text x="61" y="1073" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">COLUMN</text>
+<text x="263" y="1073" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">DATA TYPE</text>
+<text x="383" y="1073" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="middle">NULL</text>
+<text x="428" y="1073" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="end">KEY</text>
+<text x="61" y="1100" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">LogID</text>
+<text x="263" y="1100" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="383" y="1100" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="428" y="1100" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">PK</text>
+<rect x="49" y="1109" width="388" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="61" y="1127" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">MaterialID</text>
+<text x="263" y="1127" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="383" y="1127" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="428" y="1127" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">FK</text>
+<text x="61" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">MaterialName</text>
+<text x="263" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(100)</text>
+<text x="383" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="428" y="1154" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="49" y="1163" width="388" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="61" y="1181" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">MaterialGrade</text>
+<text x="263" y="1181" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">NVARCHAR(50)</text>
+<text x="383" y="1181" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="428" y="1181" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="61" y="1208" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">AlertTriggerQuantity</text>
+<text x="263" y="1208" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DECIMAL(10,2)</text>
+<text x="383" y="1208" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="428" y="1208" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="49" y="1217" width="388" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="61" y="1235" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">QuantityToOrder</text>
+<text x="263" y="1235" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DECIMAL(10,2)</text>
+<text x="383" y="1235" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="428" y="1235" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<text x="61" y="1262" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">AlertDate</text>
+<text x="263" y="1262" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">DATETIME</text>
+<text x="383" y="1262" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">Yes†</text>
+<text x="428" y="1262" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<path d="M 60 1274 H 426" fill="none" stroke="#d1dbe4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="61" y="1292" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#465c71" text-anchor="start">DEFAULT: AlertDate = GETDATE().</text>
+<rect x="550" y="1155" width="430" height="128" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1.2"/>
+<rect x="550" y="1155" width="430" height="40" rx="9" fill="#285a75" stroke="none" stroke-width="1"/>
+<rect x="550" y="1183" width="430" height="12" rx="0" fill="#285a75" stroke="none" stroke-width="1"/>
+<text x="564" y="1181" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="700" fill="white" text-anchor="start">Suppliers</text>
+<rect x="551" y="1195" width="428" height="27" rx="0" fill="#e9eff5" stroke="none" stroke-width="1"/>
+<text x="563" y="1213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">COLUMN</text>
+<text x="805" y="1213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="start">DATA TYPE</text>
+<text x="925" y="1213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="middle">NULL</text>
+<text x="970" y="1213" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#53677c" text-anchor="end">KEY</text>
+<text x="563" y="1240" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#192e43" text-anchor="start">SupplierID</text>
+<text x="805" y="1240" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">INT</text>
+<text x="925" y="1240" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="1240" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end">PK</text>
+<rect x="551" y="1249" width="428" height="27" rx="0" fill="#f5f8fb" stroke="none" stroke-width="1"/>
+<text x="563" y="1267" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#192e43" text-anchor="start">SupplierName</text>
+<text x="805" y="1267" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="400" fill="#34495e" text-anchor="start">VARCHAR(50)</text>
+<text x="925" y="1267" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#34495e" text-anchor="middle">No</text>
+<text x="970" y="1267" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#285a75" text-anchor="end"></text>
+<rect x="1092" y="1060" width="400" height="245" rx="9" fill="#ffffff" stroke="#c6d1dc" stroke-width="1"/>
+<text x="1107" y="1086" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#24445f" text-anchor="start">Schema notes</text>
+<text x="1107" y="1111" font-family="Arial, Helvetica, sans-serif" font-size="12.8" font-weight="400" fill="#465c71" text-anchor="start">PK: INT IDENTITY(1,1) in all 10 tables.</text>
+<text x="1107" y="1133" font-family="Arial, Helvetica, sans-serif" font-size="12.8" font-weight="400" fill="#465c71" text-anchor="start">FK: declared foreign key.</text>
+<text x="1107" y="1155" font-family="Arial, Helvetica, sans-serif" font-size="12.8" font-weight="400" fill="#465c71" text-anchor="start">No UNIQUE on BatchCode, ProductionCode or</text>
+<text x="1107" y="1177" font-family="Arial, Helvetica, sans-serif" font-size="12.8" font-weight="400" fill="#465c71" text-anchor="start">QualityCheckCode. PlantID is not a foreign key.</text>
+<text x="1107" y="1199" font-family="Arial, Helvetica, sans-serif" font-size="12.8" font-weight="400" fill="#465c71" text-anchor="start">All ten depicted relationships are foreign keys.</text>
+<text x="1107" y="1221" font-family="Arial, Helvetica, sans-serif" font-size="12.8" font-weight="400" fill="#465c71" text-anchor="start">No cascading actions are declared.</text>
+<text x="1107" y="1243" font-family="Arial, Helvetica, sans-serif" font-size="12.8" font-weight="400" fill="#465c71" text-anchor="start">† Inferred nullable where DDL omits NULL/NOT NULL;</text>
+<text x="1107" y="1265" font-family="Arial, Helvetica, sans-serif" font-size="12.8" font-weight="400" fill="#465c71" text-anchor="start">verify against the live SQL Server catalog.</text>
+<path d="M 48 1336 H 1492" fill="none" stroke="#c6d1dc" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="48" y="1360" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#52657a" text-anchor="start">Scope: operational tables in final CSV exports; raw/staging tables, triggers and temporary export views are excluded.</text>
+<text x="48" y="1384" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#52657a" text-anchor="start">Sources: SQL scripts 01–03, processed CSVs and two author-confirmed FK additions. Backup not restored; live catalog not verified.</text>
+<text x="48" y="1408" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" fill="#52657a" text-anchor="start">Multiplicity is schema-based, not observed row counts. No additional NOT NULL or composite FK changes are assumed.</text>
+</svg>

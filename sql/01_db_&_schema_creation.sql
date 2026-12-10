@@ -117,18 +117,19 @@ CREATE TABLE Employees(
 SELECT * FROM Employees;
 
 -- QualityCheck Table
+DROP TABLE QualityChecks;
 
 CREATE TABLE QualityChecks(
 	QualityCheckID INT PRIMARY KEY IDENTITY(1,1),
 	QualityCheckCode NVARCHAR(100) NOT NULL,
-	CheckTimeStamp DATETIME NOT NULL,
+	CheckTimeStamp DATETIME NULL,
 	InspectorID INT NOT NULL,
 	ProductionOrderID INT NOT NULL,
 	Result NVARCHAR(10),
 
 	FOREIGN KEY (ProductionOrderID) REFERENCES ProductionOrders(ProductionID),
 	FOREIGN KEY (InspectorID) REFERENCES Employees(EmployeeID),
-	CONSTRAINT Result CHECK(RESULT IN ('Pass','Fail'))
+	CONSTRAINT Result CHECK(RESULT IN ('Passed','Failed'))
 );
 
 SELECT * FROM QualityChecks;

@@ -1,167 +1,161 @@
 # Data Dictionary
 
-## 1. Source dataset
+## 1. Source files
 
-| Attribute | Description |
-| --- | --- |
-| File | `raw.csv` |
-| Format | CSV |
-| Records | 10,000 (excluding header) |
-| Fields | 27 |
-| Scope | Supplier, raw material inventory, machine, customer order, production, material consumption and quality inspection data |
-| Granularity | Combined operational records containing attributes from multiple manufacturing entities. A unique business-level row grain has not yet been established. |
+| Source | Records | Description |
+|---|---:|---|
+| `data/raw/raw.csv` | 10,000 | Original CSV with 27 columns (`ABC_10000.csv`). It combines different types of manufacturing records in one table without a reliable unique ID for each row. |
+| `data/raw/employees_raw.txt` | 15 | Employee names and job roles. |
 
-Sections 1–2 document the original, uncleaned dataset. Section 3 documents the initial target schema. The supplied course file is `ABC_10000.csv`, referred to in the project as `raw.csv`. The supplied CSV contains 10,000 records and 27 fields; it has no separate `Notes` column.
+I kept the original CSV unchanged. The course description mentions a `Notes` column, but the actual CSV does not contain it. Some unrelated notes appear in `InspectorName`.
 
-## 2. Source field definitions
+## 2. Source-to-target mapping
 
-### 2.1 Suppliers and raw materials
+This table shows how I mapped each source column to the final database, including the main changes I made during cleaning. Section 3 lists the final database columns. See [Database Design](database_design.md) for migration limitations.
 
-| Field | Description | Source example |
-| --- | --- | --- |
-| `SupplierID` | Identifier of the supplier providing the raw material. | `S-04` |
-| `SupplierName` | Name of the supplier. | `PlasticPro Inc.` |
-| `RawMaterialBatchID` | Identifier of a specific raw material delivery or batch. | `RM-0001-A` |
-| `MaterialName` | Name or type of raw material. | `PVC Pellets` |
-| `MaterialGrade` | Grade or specification of the raw material. | `Type 1` |
-| `InitialQuantity` | Quantity of raw material originally received in the batch. | `4,466` |
-| `Unit` | Unit of measurement for the batch quantity. | `KG` |
-| `ReceiveDate` | Date on which the raw material batch was received. | `13-05-2025` |
+| Source field | Meaning | Target / treatment |
+|---|---|---|
+| `SupplierID` | Supplier code | Not migrated as a column because the same code could refer to different supplier names. |
+| `SupplierName` | Supplier company | `Suppliers.SupplierName`; cleaned different spellings of supplier names, then matched suppliers to inventory. |
+| `RawMaterialBatchID` | Material delivery/batch code | `MaterialInventory.BatchCode`; first seven characters. |
+| `MaterialName` | Material type/name | `RawMaterials.MaterialName`; distinct name-grade pairs. |
+| `MaterialGrade` | Material grade or specification | `RawMaterials.MaterialGrade`; kept with the material name; different names for equivalent grades were not standardized. |
+| `InitialQuantity` | Received quantity | `MaterialInventory.InitialQuantity`; removed currency symbols, commas and spaces, then converted through `FLOAT` to decimal. |
+| `Unit` | Batch measurement unit | `MaterialInventory.Unit`; standardized unit names. |
+| `ReceiveDate` | Batch receipt date | `MaterialInventory.ReceivedDate`; `TRY_CONVERT` style 105. |
+| `MachineID` | Source machine code | Not migrated as a column because the source code did not reliably identify machines. |
+| `MachineName` | Machine name, often beginning with a plant code | `Machines.MachineName` (removed plant prefix and extra spaces), `Machines.PlantID` (first two characters). |
+| `MachineType` | Equipment category | `Machines.MachineType`; trimmed. |
+| `LastMaintenanceDate` | Last recorded service time/date | `Machines.LastMaintenanceDate`; kept the latest valid date for each machine name, type and plant combination. |
+| `CustomerOrderID` | External customer order code | Not migrated as a column because one code could refer to multiple customer names. |
+| `CustomerName` | Ordering customer | `Customers.CustomerName`; kept distinct names and matched customers to production orders. |
+| `OrderDate` | Customer order date/time | `ProductionOrders.OrderDate`; used date style 105 first and style 110 if conversion failed. |
+| `ProductionOrderID` | Source work-order code | `ProductionOrders.ProductionCode`; standardized separators and kept the last four characters. |
+| `ComponentToProduce` | Name of component to be produced | `ProductionOrders.ComponentToProduce`. |
+| `QuantityToProduce` | Planned component count | `ProductionOrders.QuantityToProduce`; rounded up with `CEILING`, then converted to `INT`. |
+| `ScheduledStart` | Planned production start | `ProductionOrders.ScheduledStartDate`; style 105. |
+| `ScheduledEnd` | Planned production end | `ProductionOrders.ScheduledEndDate`; style 105. |
+| `Status` | Production state | `ProductionOrders.Status`; standardized `Cancelled` and `Rework Complete`; changed orders with failed inspections to `Rework Required`. |
+| `MaterialUsedBatchID` | Consumed batch code | `ProductionMaterialUsage.BatchCode`; matched inventory to obtain `MaterialID` and later the integer `BatchID`. |
+| `QuantityUsed` | Recorded material consumption | `ProductionMaterialUsage.QuantityUsed`; decimal value; missing quantities remain NULL. |
+| `QualityCheckID` | Source inspection code | `QualityChecks.QualityCheckCode`; excluded records with missing inspection codes. |
+| `CheckTimestamp` | Inspection date/time | `QualityChecks.CheckTimeStamp`; style 105, nullable. |
+| `Result` | Inspection outcome | `QualityChecks.Result`; `Passed`, `Failed` or NULL. |
+| `InspectorName` | Inspector name (also contains unrelated notes) | matched `Employees.FullName` to obtain `QualityChecks.InspectorID`. No separate notes column was created. |
 
-### 2.2 Machines and maintenance
+I mapped `FullName` and `Role` from the employee file directly to the corresponding columns in `Employees`.
 
-| Field | Description | Source example |
-| --- | --- | --- |
-| `MachineID` | Identifier of the machine associated with a production job. | `M-301` |
-| `MachineName` | Name of the machine, which may include a plant identifier. | `P1-Robotic Welder 1` |
-| `MachineType` | Category of manufacturing equipment. | `Welder` |
-| `LastMaintenanceDate` | Last recorded maintenance or service date of the machine; may include a time. | `01-03-2025 10:55` |
+## 3. Final database tables
 
-### 2.3 Customer and production orders
+**Notation:** `PK` = primary key, `FK` = foreign key, `NN` = NOT NULL (required value), `NULL` = missing value allowed, `UQ` = unique constraint. All primary keys are automatically generated integers (`INT IDENTITY(1,1)`) and cannot be NULL. An asterisk (`*`) marks columns treated as nullable because the scripts do not specify otherwise; this still needs to be checked in the live database. Row counts come from the processed CSVs and include test records. They do not necessarily represent unique real-world events.
 
-| Field | Description | Source example |
-| --- | --- | --- |
-| `CustomerOrderID` | Identifier of the customer order associated with production. | `C-500` |
-| `CustomerName` | Name of the customer who placed the order. | `Customer 10` |
-| `OrderDate` | Date the customer placed the order; may include a time. | `09-05-2025 21:52` |
-| `ProductionOrderID` | Identifier of the production job or work order. May include a plant prefix, such as `P1` or `P2`. | `P1-25-1001` |
-| `ComponentToProduce` | Name or designation of the component to be manufactured. | `Component D3` |
-| `QuantityToProduce` | Planned production quantity for the work order. | `844` |
-| `ScheduledStart` | Planned start date and time of the production job. | `18-05-2025 01:21` |
-| `ScheduledEnd` | Planned end date and time of the production job. | `19-05-2025 00:21` |
-| `Status` | Recorded status of the production order. | `Scheduled` |
-
-### 2.4 Material consumption
-
-| Field | Description | Source example |
-| --- | --- | --- |
-| `MaterialUsedBatchID` | Identifier of the raw material batch consumed for the production order. | `RM-0002` |
-| `QuantityUsed` | Recorded quantity of material consumed for the production order. | `874` |
-
-### 2.5 Quality inspections
-
-| Field | Description | Source example |
-| --- | --- | --- |
-| `QualityCheckID` | Identifier of the quality inspection. | `QC-202` |
-| `CheckTimestamp` | Recorded date and time of the quality inspection. | `03-13-2025 03:04` |
-| `Result` | Outcome of the quality inspection: `Passed` or `Failed`. | `Passed` |
-| `InspectorName` | Name of the person performing the quality inspection. The source also contains unrelated notes in this field. | `John Doe` |
-
-## 3. Target database schema
-
-The following definitions reflect `01.sql` (v1), not a proposed corrected schema. `PK` = primary key, `FK` = foreign key, `UQ` = unique constraint, `IDENTITY` = generated integer using seed 1 and increment 1. Nullability is shown under standard SQL Server settings. The source-to-target mapping and cleaning rules are not finalized.
-
-See [database design](database_design.md) for entity grains, relationships, table-level rules and unresolved design decisions.
-
-### 3.1 `Suppliers`
+### `Suppliers` — 6 rows
 
 | Column | Data type | Constraints | Description |
 |---|---|---|---|
-| `SupplierID` | `INT` | PK, IDENTITY | Generated supplier identifier. |
-| `SupplierCode` | `NVARCHAR(50)` | NOT NULL, UQ | Original supplier identifier after validated mapping. |
-| `SupplierName` | `VARCHAR(50)` | NOT NULL | Supplier name. |
+| `SupplierID` | INT | PK | Automatically generated supplier ID. |
+| `SupplierName` | VARCHAR(50) | NN | Standardized supplier name. |
 
-### 3.2 `Customers`
-
-| Column | Data type | Constraints | Description |
-|---|---|---|---|
-| `CustomerID` | `INT` | PK, IDENTITY | Generated identifier for the intended customer entity; grain unresolved. |
-| `CustomerCode` | `NVARCHAR(50)` | NOT NULL, UQ | Intended source code from `CustomerOrderID`; mapping unresolved. |
-| `CustomerName` | `VARCHAR(100)` | NOT NULL | Customer name. |
-
-### 3.3 `RawMaterials`
+### `Customers` — 98 rows
 
 | Column | Data type | Constraints | Description |
 |---|---|---|---|
-| `RawMaterialID` | `INT` | PK, IDENTITY | Generated material identifier. |
-| `MaterialName` | `NVARCHAR(50)` | NOT NULL | Material name or type. |
-| `MaterialGrade` | `NVARCHAR(50)` | NULL | Material grade or specification. |
+| `CustomerID` | INT | PK | Automatically generated customer ID. |
+| `CustomerName` | VARCHAR(100) | NN | Customer name. |
 
-Composite unique constraint: (`MaterialName`, `MaterialGrade`).
-
-### 3.4 `Machines`
+### `RawMaterials` — 5,031 rows
 
 | Column | Data type | Constraints | Description |
 |---|---|---|---|
-| `MachineID` | `INT` | PK, IDENTITY | Generated machine identifier. |
-| `MachineCode` | `NVARCHAR(50)` | NOT NULL, UQ | Original machine identifier after validated mapping. |
-| `MachineName` | `NVARCHAR(50)` | NOT NULL | Machine name. |
-| `MachineType` | `NVARCHAR(50)` | NULL | Machine category. |
-| `PlantID` | `NVARCHAR(10)` | NOT NULL | Plant identifier; derivation requires validation. |
-| `LastMaintenanceDate` | `DATE` | NULL | Last recorded service date (date only). |
+| `RawMaterialID` | INT | PK | Automatically generated material ID. |
+| `MaterialName` | NVARCHAR(50) | NN | Material type/name. |
+| `MaterialGrade` | NVARCHAR(50) | NULL | Grade or specification. |
 
-### 3.5 `ProductionOrders`
+UQ: (`MaterialName`, `MaterialGrade`).
 
-| Column | Data type | Constraints | Description |
-|---|---|---|---|
-| `ProductionID` | `INT` | PK, IDENTITY | Generated production-order identifier. |
-| `ProductionCode` | `NVARCHAR(20)` | NOT NULL | Source production-order code. |
-| `ComponentToProduce` | `NVARCHAR(255)` | NOT NULL | Component designation. |
-| `QuantityToProduce` | `INT` | NOT NULL | Planned number of components. |
-| `OrderDate` | `DATETIME` | NOT NULL | Customer order date and time. |
-| `ScheduledStartDate` | `DATETIME` | NOT NULL, CHECK | Scheduled production start. |
-| `ScheduledEndDate` | `DATETIME` | NOT NULL, CHECK | Scheduled production end. |
-| `Status` | `NVARCHAR(50)` | NOT NULL, CHECK | Recorded production status. |
-| `CustomerID` | `INT` | NOT NULL, FK → `Customers.CustomerID` | Reference to the intended customer entity. |
-| `AssignedMachineID` | `INT` | NULL, FK → `Machines.MachineID` | Reference to the assigned machine, if assigned. |
-
-### 3.6 `MaterialInventory`
+### `Machines` — 56 rows
 
 | Column | Data type | Constraints | Description |
 |---|---|---|---|
-| `BatchID` | `INT` | PK, IDENTITY | Generated inventory batch identifier. |
-| `BatchCode` | `NVARCHAR(50)` | NULL, UQ | Source batch code. |
-| `MaterialID` | `INT` | NOT NULL, FK → `RawMaterials.RawMaterialID` | Reference to the material definition. |
-| `SupplierID` | `INT` | NOT NULL, FK → `Suppliers.SupplierID` | Reference to the supplying organization. |
-| `ReceivedDate` | `DATE` | NOT NULL | Date the material batch was received. |
-| `InititalQuantity` | `DECIMAL(10,2)` | NOT NULL | Initial received quantity; existing DDL spelling. |
-| `RemainingQuantity` | `DECIMAL(10,2)` | NOT NULL | Remaining batch quantity; derivation to be defined. |
-| `Unit` | `NVARCHAR(10)` | NOT NULL | Unit of measurement for batch quantities. |
+| `MachineID` | INT | PK | Automatically generated machine ID. |
+| `MachineName` | NVARCHAR(50) | NN | Machine name after removing the recognized plant prefix. |
+| `MachineType` | NVARCHAR(50) | NULL | Equipment category. |
+| `PlantID` | NVARCHAR(10) | NN | Plant code extracted from source machine name. |
+| `LastMaintenanceDate` | DATE | NULL | Latest valid maintenance date for the machine group; does not store maintenance start and end times. |
 
-### 3.7 `ProductionMaterialUsage`
+### `ProductionOrders` — 2,216 rows
 
 | Column | Data type | Constraints | Description |
 |---|---|---|---|
-| `UsageID` | `INT` | PK, IDENTITY | Generated consumption-record identifier. |
-| `ProductionOrderID` | `INT` | NOT NULL, FK → `ProductionOrders.ProductionID` | Reference to the production order. |
-| `BatchID` | `INT` | NOT NULL, FK → `MaterialInventory.BatchID` | Reference to the consumed inventory batch. |
-| `QuantityUsed` | `DECIMAL(10,2)` | NOT NULL | Recorded quantity consumed, in the corresponding batch unit subject to validation. |
+| `ProductionID` | INT | PK | Automatically generated production order row ID. |
+| `ProductionCode` | NVARCHAR(20) | NN | Shortened source work-order code; not unique. |
+| `ComponentToProduce` | NVARCHAR(255) | NN | Component name; not a unique ID for each produced item. |
+| `QuantityToProduce` | INT | NN | Planned quantity of components. |
+| `OrderDate` | DATETIME | NN | Customer order date/time. |
+| `ScheduledStartDate` | DATETIME | NN, CHECK | Planned start; must be at or after `OrderDate`. |
+| `ScheduledEndDate` | DATETIME | NN, CHECK | Planned end; must be at or after `ScheduledStartDate`. |
+| `Status` | NVARCHAR(50) | NN, CHECK | Production order state. |
+| `CustomerID` | INT | NN, FK → `Customers.CustomerID` | Ordering customer. |
+| `AssignedMachineID` | INT | NULL, FK → `Machines.MachineID` | Assigned equipment, if known. |
+| `PlantID` | VARCHAR(10) | NULL* | Plant copied from the matched machine during migration. |
 
-### 3.8 `Employees`
+Allowed statuses: `Scheduled`, `In Progress`, `Completed`, `On Hold`, `Canceled`, `Rework Required`, `Rework Completed`, `Quoted`, `Pending Materials`.
+
+### `MaterialInventory` — 9,919 rows
 
 | Column | Data type | Constraints | Description |
 |---|---|---|---|
-| `EmployeeID` | `INT` | PK, IDENTITY | Generated employee identifier. |
-| `FullName` | `NVARCHAR(100)` | NOT NULL | Employee name; source inspector identity mapping pending. |
-| `Role` | `NVARCHAR(50)` | NOT NULL | Employee role; assignment rule pending. |
+| `BatchID` | INT | PK | Automatically generated inventory batch row ID. |
+| `BatchCode` | NVARCHAR(50) | NULL* | Shortened source batch code; not unique. |
+| `MaterialID` | INT | NN, FK → `RawMaterials.RawMaterialID` | Material definition. |
+| `SupplierID` | INT | NN, FK → `Suppliers.SupplierID` | Supplier company. |
+| `ReceivedDate` | DATE | NN | Recorded receipt date. |
+| `InitialQuantity` | DECIMAL(10,2) | NN | Received quantity; renamed from `InititalQuantity`. |
+| `RemainingQuantity` | DECIMAL(10,2) | NULL, CHECK | Stored remaining stock; cannot be negative when present. Historical balances still need to be checked. |
+| `Unit` | NVARCHAR(10) | NN, CHECK | Measurement unit for batch quantities. |
 
-### 3.9 `QualityChecks`
+Allowed units: `kg`, `m`, `pcs`, `ft`, `sq_ft`, `lb`. Only unit names were standardized; quantities were not converted between units.
+
+### `ProductionMaterialUsage` — 123,477 rows
 
 | Column | Data type | Constraints | Description |
 |---|---|---|---|
-| `QualityCheckID` | `INT` | PK, IDENTITY | Generated inspection identifier. |
-| `QualityCheckCode` | `NVARCHAR(100)` | NOT NULL | Source inspection code. |
-| `CheckTimeStamp` | `DATETIME` | NOT NULL | Recorded inspection date and time. |
-| `InspectorID` | `INT` | NOT NULL, FK → `Employees.EmployeeID` | Reference to the inspecting employee. |
-| `ProductionOrderID` | `INT` | NOT NULL, FK → `ProductionOrders.ProductionID` | Reference to the inspected production order. |
-| `Result` | `NVARCHAR(10)` | NULL, CHECK | Inspection outcome: `Pass`, `Fail` or `NULL`. |
+| `UsageID` | INT | PK | Automatically generated material usage ID. |
+| `ProductionOrderID` | INT | NN, FK → `ProductionOrders.ProductionID` | Related production order. |
+| `BatchCode` | NVARCHAR(10) | NULL* | Original text batch reference, kept by renaming the old `BatchID` column. |
+| `QuantityUsed` | DECIMAL(10,2) | NULL | Recorded consumption quantity; NULL is unknown, not necessarily zero. |
+| `MaterialID` | INT | NULL*, FK → `RawMaterials.RawMaterialID` | Material ID, which can also be obtained from the inventory batch. |
+| `BatchID` | INT | NULL*, FK → `MaterialInventory.BatchID` | Integer ID of the inventory batch. |
+
+### `Employees` — 15 rows
+
+| Column | Data type | Constraints | Description |
+|---|---|---|---|
+| `EmployeeID` | INT | PK | Automatically generated employee ID. |
+| `FullName` | NVARCHAR(100) | NN | Employee name. |
+| `Role` | NVARCHAR(50) | NN | Employee job role; does not control database access. |
+
+### `QualityChecks` — 646 rows
+
+| Column | Data type | Constraints | Description |
+|---|---|---|---|
+| `QualityCheckID` | INT | PK | Automatically generated inspection ID. |
+| `QualityCheckCode` | NVARCHAR(100) | NN | Source inspection code; not unique. |
+| `CheckTimeStamp` | DATETIME | NULL | Recorded inspection date/time. |
+| `InspectorID` | INT | NN, FK → `Employees.EmployeeID` | Inspecting employee. |
+| `ProductionOrderID` | INT | NN, FK → `ProductionOrders.ProductionID` | Inspected production order. |
+| `Result` | NVARCHAR(10) | NULL*, CHECK | Inspection outcome (`Passed` or `Failed` when non-null). |
+
+### `MaterialLowStockLog` — 2 rows
+
+| Column | Data type | Constraints | Description |
+|---|---|---|---|
+| `LogID` | INT | PK | Automatically generated alert ID. |
+| `MaterialID` | INT | NN, FK → `RawMaterials.RawMaterialID` | Material for which the alert was created. |
+| `MaterialName` | NVARCHAR(100) | NULL* | Material name copied at alert creation. |
+| `MaterialGrade` | NVARCHAR(50) | NULL* | Material grade copied at alert creation. |
+| `AlertTriggerQuantity` | DECIMAL(10,2) | NULL* | Batch balance at alert creation (below 500). |
+| `QuantityToOrder` | DECIMAL(10,2) | NULL* | Suggested replenishment quantity: 4000 minus batch balance. |
+| `AlertDate` | DATETIME | NULL*, DEFAULT GETDATE() | Date and time when the alert was created. |
+
+The log does not store the batch ID or unit. Its quantities refer to an affected batch, not the total stock of a material. Quantities in different units should not be added together.

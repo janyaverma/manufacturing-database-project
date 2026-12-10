@@ -1,0 +1,57 @@
+MachineID,MachineName,MachineType,PlantID,LastMaintenanceDate
+2,"Stamping Press 1","Mill","P1",2025-12-04
+3,"Waterjet Cutter","Mill","P1",2025-12-04
+4,"Robotic Welder 1","Cutter","P1",2025-12-04
+5,"Milling Machine 2","Grinder","P2",2025-12-04
+6,"CNC Lathe 1","Drawer","P1",2025-12-04
+7,"Milling Machine 2","Welder","P2",2024-12-02
+8,"Grinding Machine 5","Grinder","P2",2025-12-04
+9,"Milling Machine 2","Mill","P2",2025-12-04
+10,"Grinding Machine 5","Cutter","P2",2025-12-04
+11,"Stamping Press 1","Press","P2",2025-03-23
+12,"Stamping Press 1","Grinder","P2",2025-10-21
+13,"Wire Drawer 1","Mill","P1",2025-12-04
+14,"Grinding Machine 5","Welder","P2",2025-05-18
+15,"Waterjet Cutter","Grinder","P1",2025-12-04
+16,"Grinding Machine 5","Press","P2",2025-12-04
+17,"Stamping Press 1","Lathe","P2",2025-03-04
+18,"Robotic Welder 1","Drawer","P1",2025-08-01
+19,"Robotic Welder 1","Mill","P1",2024-12-02
+20,"Wire Drawer 1","Press","P1",2025-12-04
+21,"Grinding Machine 5","Lathe","P2",2025-12-04
+22,"Waterjet Cutter","Drawer","P1",2025-12-04
+23,"Wire Drawer 1","Grinder","P1",2025-12-04
+24,"Stamping Press 1","Drawer","P1",2025-12-04
+25,"Robotic Welder 1","Grinder","P1",2025-12-04
+26,"Wire Drawer 1","Lathe","P1",2025-12-04
+27,"Waterjet Cutter","Lathe","P1",2025-12-04
+28,"Stamping Press 1","Welder","P1",2024-01-04
+29,"Stamping Press 1","Lathe","P1",2025-12-04
+30,"Robotic Welder 1","Lathe","P1",2025-08-01
+31,"Waterjet Cutter","Welder","P1",2025-05-18
+32,"CNC Lathe 1","Mill","P1",2025-12-04
+33,"Waterjet Cutter","Press","P1",2025-12-04
+34,"Robotic Welder 1","Welder","P1",2025-01-03
+35,"Wire Drawer 1","Drawer","P1",2025-12-04
+36,"Robotic Welder 1","Press","P1",2025-12-04
+37,"Stamping Press 1","Cutter","P1",2025-12-04
+38,"Stamping Press 1","Drawer","P2",2025-12-04
+39,"CNC Lathe 1","Press","P1",2025-12-04
+40,"Milling Machine 2","Press","P2",2025-12-04
+41,"CNC Lathe 1","Cutter","P1",2025-12-04
+42,"Stamping Press 1","Welder","P2",2024-12-02
+43,"Milling Machine 2","Lathe","P2",2025-12-04
+44,"Grinding Machine 5","Mill","P2",2025-12-04
+45,"Wire Drawer 1","Cutter","P1",2025-12-04
+46,"Stamping Press 1","Cutter","P2",2024-11-18
+47,"Grinding Machine 5","Drawer","P2",2025-12-04
+48,"Stamping Press 1","Mill","P2",2025-12-04
+49,"Stamping Press 1","Press","P1",2025-12-04
+50,"CNC Lathe 1","Grinder","P1",2025-12-04
+51,"Stamping Press 1","Grinder","P1",2025-12-04
+52,"Milling Machine 2","Drawer","P2",2025-12-04
+53,"Wire Drawer 1","Welder","P1",2025-12-04
+54,"Waterjet Cutter","Cutter","P1",2025-12-04
+55,"Milling Machine 2","Cutter","P2",2025-12-04
+56,"CNC Lathe 1","Lathe","P1",2025-12-04
+57,"CNC Lathe 1","Welder","P1",2025-12-02

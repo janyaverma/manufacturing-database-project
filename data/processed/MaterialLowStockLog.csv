@@ -1,0 +1,3 @@
+LogID,MaterialID,MaterialName,MaterialGrade,AlertTriggerQuantity,QuantityToOrder,AlertDate
+1,2320,"PVC Pellets","Type 1",400.00,3600.00,2026-12-10 19:38:54.660
+2,3369,"Steel Rod","Mild Steel",400.00,3600.00,2026-12-10 19:42:46.423
