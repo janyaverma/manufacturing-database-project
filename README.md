@@ -2,7 +2,7 @@
 
 ## Overview
 
-A guided data engineering and relational database project that migrates manufacturing operational data from a flat, spreadsheet-based dataset to Microsoft SQL Server. The project focuses on data modeling, data cleaning, migration, referential integrity and database-level operational automation.
+A guided Data Analytics project focused on relational database design, data migration and operational automation. The project migrates manufacturing operational data from a flat, spreadsheet-based dataset to Microsoft SQL Server, with an emphasis on data modeling, data cleaning, referential integrity and database-level operational controls.
 
 ## Business Problem
 
@@ -43,11 +43,11 @@ The schema separates master data from production orders, inventory batches, cons
 | Machine scheduling | Checks overlapping schedules on the same machine during applicable order inserts and updates. |
 | Inventory management | Adjusts remaining stock on material usage inserts and updates and rejects negative balances. |
 | Quality inspection | Changes the linked production order status to `Rework Required` when a failed inspection is inserted. |
-| Low-stock monitoring | Logs inventory below 500 units and suggests a replenishment quantity based on a target of 4,000 units. Both values are project-defined. |
+| Low-stock monitoring | Logs inventory below 500 units and suggests a replenishment quantity based on a target of 4,000 units. Both thresholds are defined for this project. |
 
 ## Validation and Limitations
 
-The supplied processed exports contain 141,466 rows across ten tables, including retained test records. Review of these exports found no duplicate primary keys or unmatched non-null references across the ten final relationships. However, 5,492 inventory balances differ from initial quantity minus aggregated known consumption, and 52,759 consumption records lack a quantity. Ambiguous source identifiers and migration joins limit historical accuracy.
+The processed data exports contain 141,466 rows across ten tables, including retained test records. Validation of the exported data identified no duplicate primary keys or unmatched non-null references across the ten final relationships. However, 5,492 inventory balances differ from initial quantity minus aggregated known consumption, and 52,759 consumption records lack a quantity. Ambiguous source identifiers and migration joins limit historical accuracy.
 
 Full historical reconciliation, maintenance-window validation, material suitability and reservation controls, role-based access control (RBAC), automated KPI reporting and comprehensive concurrency testing remain outstanding. See [database design](docs/database_design.md) for technical findings and [business requirements](docs/business_requirements.md) for requirement coverage.
 
@@ -65,7 +65,6 @@ Full historical reconciliation, maintenance-window validation, material suitabil
 ├── data/
 │   ├── raw/                # Original source files
 │   └── processed/          # Operational table CSV exports
-├── database/               # Local SQL Server backup (Git-ignored)
 ├── docs/
 │   ├── business_requirements.md
 │   ├── data_dictionary.md
@@ -92,7 +91,7 @@ The SQL scripts document an interactive development workflow rather than a verif
 4. Apply the final trigger definitions and operational rules in [03 — automation and rules](sql/03_auto_mech_%26_rules.sql), including the two final foreign keys (usage-to-inventory and low-stock-to-material). Verify constraints and isolate test DML from historical data.
 5. Optionally run [04 — processed data export](sql/04_export_processed_data.sql) after configuring local export and backup paths. This script temporarily enables `xp_cmdshell`; review its security implications and ensure it is disabled afterward.
 
-A local `.bak` file can be restored using SSMS as an alternative to reconstruction, provided it is refreshed after schema changes and is compatible with the target SQL Server version. Database backups are excluded from Git by `.gitignore`. The processed CSV files are available for offline inspection without a running SQL Server instance.
+A `.bak` file is retained locally for backup and recovery and is excluded from the repository by `.gitignore`. If a compatible and up-to-date backup is available, it can be restored using SSMS as an alternative to reconstruction. The processed CSV files are available for offline inspection without a running SQL Server instance.
 
 ## Documentation
 
@@ -105,7 +104,7 @@ A local `.bak` file can be restored using SSMS as an alternative to reconstructi
 
 ## Project Status
 
-**Completed within the delivered scope.** Database design, source data migration, operational automation, testing, exports and documentation have been completed. The project demonstrates the core database engineering workflow; it is not a production-ready manufacturing system or a fully reconciled historical database.
+**Completed within the implemented scope.** Database design, source data migration, operational automation, testing, exports and documentation have been completed. The project covers the core database engineering workflow; it is not a production-ready manufacturing system or a fully reconciled historical database.
 
 ## Acknowledgements
 
